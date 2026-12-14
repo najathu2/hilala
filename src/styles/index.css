@@ -1,0 +1,99 @@
+@import '@fontsource-variable/fraunces';
+@import '@fontsource-variable/figtree';
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Hilala: a Ramadan night. Midnight blue and lantern gold on warm cream. */
+:root {
+  --bg: 250 246 236;          /* cream */
+  --surface: 255 255 255;
+  --ink: 20 27 46;            /* midnight ink */
+  --muted: 79 86 106;
+  --line: 234 225 204;
+  --primary: 30 46 90;        /* midnight blue #1E2E5A */
+  --on-primary: 255 255 255;
+  --soft: 230 234 244;
+  --glow: 226 182 90;         /* lantern gold, decorative only */
+  --gold: 122 84 16;          /* gold for text #7A5410 */
+  --gold-soft: 247 235 208;
+  --lantern: 192 138 46;      /* gold bars and fills */
+  --warn: 166 38 38;
+  --warn-soft: 252 228 228;
+  --good: 31 107 79;
+  --good-soft: 222 241 232;
+  --night: 11 20 48;          /* sky top */
+  --dusk: 30 46 90;           /* sky bottom */
+  --pattern: url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20width%3D%2756%27%20height%3D%2756%27%20viewBox%3D%270%200%2056%2056%27%3E%3Cg%20fill%3D%27none%27%20stroke%3D%27%237A6A4A%27%20stroke-opacity%3D%270.08%27%20stroke-width%3D%271%27%3E%3Crect%20x%3D%2716%27%20y%3D%2716%27%20width%3D%2724%27%20height%3D%2724%27/%3E%3Crect%20x%3D%2716%27%20y%3D%2716%27%20width%3D%2724%27%20height%3D%2724%27%20transform%3D%27rotate%2845%2028%2028%29%27/%3E%3Ccircle%20cx%3D%2728%27%20cy%3D%2728%27%20r%3D%274%27/%3E%3C/g%3E%3C/svg%3E");
+  --pattern-sky: url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20width%3D%2756%27%20height%3D%2756%27%20viewBox%3D%270%200%2056%2056%27%3E%3Cg%20fill%3D%27none%27%20stroke%3D%27%23FFFFFF%27%20stroke-opacity%3D%270.08%27%20stroke-width%3D%271%27%3E%3Crect%20x%3D%2716%27%20y%3D%2716%27%20width%3D%2724%27%20height%3D%2724%27/%3E%3Crect%20x%3D%2716%27%20y%3D%2716%27%20width%3D%2724%27%20height%3D%2724%27%20transform%3D%27rotate%2845%2028%2028%29%27/%3E%3Ccircle%20cx%3D%2728%27%20cy%3D%2728%27%20r%3D%274%27/%3E%3C/g%3E%3C/svg%3E");
+  color-scheme: light;
+}
+.dark {
+  --bg: 13 18 34;
+  --surface: 24 31 54;
+  --ink: 243 238 226;
+  --muted: 184 182 170;
+  --line: 48 58 90;
+  --primary: 233 196 106;
+  --on-primary: 20 24 40;
+  --soft: 36 45 76;
+  --glow: 233 196 106;
+  --gold: 236 200 120;
+  --gold-soft: 58 48 26;
+  --lantern: 226 182 90;
+  --warn: 248 150 150;
+  --warn-soft: 72 30 34;
+  --good: 120 214 170;
+  --good-soft: 22 58 46;
+  --night: 6 10 24;
+  --dusk: 22 32 64;
+  --pattern: url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20width%3D%2756%27%20height%3D%2756%27%20viewBox%3D%270%200%2056%2056%27%3E%3Cg%20fill%3D%27none%27%20stroke%3D%27%23E9C46A%27%20stroke-opacity%3D%270.05%27%20stroke-width%3D%271%27%3E%3Crect%20x%3D%2716%27%20y%3D%2716%27%20width%3D%2724%27%20height%3D%2724%27/%3E%3Crect%20x%3D%2716%27%20y%3D%2716%27%20width%3D%2724%27%20height%3D%2724%27%20transform%3D%27rotate%2845%2028%2028%29%27/%3E%3Ccircle%20cx%3D%2728%27%20cy%3D%2728%27%20r%3D%274%27/%3E%3C/g%3E%3C/svg%3E");
+  color-scheme: dark;
+}
+
+@layer base {
+  html { -webkit-text-size-adjust: 100%; }
+  body {
+    @apply bg-bg text-ink font-sans antialiased; min-height: 100dvh; overflow-wrap: anywhere;
+    background-image: var(--pattern);
+  }
+  h1, h2, h3 { @apply font-display; font-weight: 650; letter-spacing: -0.01em; }
+  :focus-visible { outline: 2px solid rgb(var(--primary)); outline-offset: 2px; border-radius: 6px; }
+  .num { font-variant-numeric: tabular-nums lining-nums; }
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
+  }
+}
+
+@layer components {
+  .card { @apply bg-surface rounded-card border border-line p-5 sm:p-6; border-top: 3px solid rgb(var(--glow)); box-shadow: 0 1px 2px rgb(20 27 46 / 0.04), 0 10px 28px rgb(20 27 46 / 0.06); }
+  .card-plain { @apply bg-surface rounded-card border border-line p-5 sm:p-6; }
+  .btn { @apply inline-flex items-center justify-center gap-2 rounded-2xl px-5 min-h-tap text-[15px] font-semibold transition-colors disabled:opacity-40; }
+  .btn-primary { @apply btn bg-primary text-on-primary hover:brightness-110; box-shadow: 0 6px 18px rgb(var(--primary) / 0.22); }
+  .btn-soft { @apply btn border border-primary/35 bg-surface text-ink hover:bg-soft; }
+  .btn-ghost { @apply btn text-ink hover:bg-soft; }
+  .btn-danger { @apply btn border border-warn/40 text-warn hover:bg-warn-soft; }
+  .input { @apply w-full rounded-xl border border-line bg-surface px-3.5 min-h-tap text-ink placeholder:text-muted focus:border-primary focus:outline-none; }
+  textarea.input { @apply py-3; }
+  .label { @apply block text-[12px] font-semibold uppercase tracking-[0.1em] text-muted mb-1.5; }
+  .chip { @apply inline-flex items-center gap-1.5 rounded-full px-3.5 min-h-[38px] text-sm border border-line bg-surface; }
+  .eyebrow { @apply text-[11px] font-bold uppercase tracking-[0.16em] text-muted; }
+  /* section title with an eight-point star and a dotted gold rule */
+  .section-title { @apply mb-3 mt-7 flex items-center gap-2 font-sans text-[13px] font-bold uppercase tracking-[0.12em] text-muted; }
+  .section-title::before { content: ''; width: 14px; height: 14px; flex: none; background: rgb(var(--glow)); clip-path: polygon(50% 0, 63% 18%, 85% 15%, 82% 37%, 100% 50%, 82% 63%, 85% 85%, 63% 82%, 50% 100%, 37% 82%, 15% 85%, 18% 63%, 0 50%, 18% 37%, 15% 15%, 37% 18%); }
+  .section-title::after { content: ''; flex: 1; border-top: 1.5px dotted rgb(var(--glow)); opacity: 0.8; }
+  .arch { border-radius: 50% 50% 8px 8px / 38% 38% 8px 8px; }
+}
+
+@keyframes pop { 0% { transform: scale(1); } 40% { transform: scale(1.18); } 100% { transform: scale(1); } }
+.pop { animation: pop 260ms ease-out; }
+@keyframes sway { 0%, 100% { transform: rotate(-2deg); } 50% { transform: rotate(2deg); } }
+.sway { transform-origin: top center; animation: sway 6s ease-in-out infinite; }
+
+@media print {
+  .no-print { display: none !important; }
+  body { background: white; color: black; }
+  .card { break-inside: avoid; }
+  @page { margin: 14mm; }
+}
